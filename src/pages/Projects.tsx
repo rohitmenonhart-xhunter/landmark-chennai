@@ -34,37 +34,36 @@ const Projects = () => {
     <div className="min-h-screen bg-white">
       <Navigation />
 
-      <main className="pt-32 pb-20">
+      <main className="pt-24 sm:pt-32 pb-12 sm:pb-20">
         {/* Header */}
-        <section className="max-w-7xl mx-auto px-6 lg:px-8 mb-20">
-          <div className="text-center animate-slide-up">
-            <span className="pill">Portfolio</span>
-            <h1 className="mt-8 text-4xl md:text-5xl lg:text-6xl font-light text-black tracking-tight">
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 sm:mb-20">
+          <div className="text-center">
+            <span className="pill text-[10px] sm:text-xs">Portfolio</span>
+            <h1 className="mt-6 sm:mt-8 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light text-black tracking-tight">
               All <span className="font-semibold">Projects</span>
             </h1>
-            <p className="mt-6 text-lg text-black/60 max-w-2xl mx-auto font-light leading-relaxed animate-fade-in" style={{ animationDelay: '0.2s' }}>
+            <p className="mt-4 sm:mt-6 text-base sm:text-lg text-black/60 max-w-2xl mx-auto font-light leading-relaxed px-2">
               A comprehensive collection of our architectural works and interior designs
             </p>
           </div>
         </section>
 
         {/* Elevations Section */}
-        <section className="max-w-7xl mx-auto px-6 lg:px-8 mb-24">
-          <div className="flex items-center justify-between mb-10">
-            <h2 className="text-2xl md:text-3xl font-light text-black tracking-tight">
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 sm:mb-24">
+          <div className="flex items-center justify-between mb-6 sm:mb-10">
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-light text-black tracking-tight">
               Exterior <span className="font-medium">Elevations</span>
             </h2>
-            <span className="text-sm text-black/40">{elevationImages.length} projects</span>
+            <span className="text-xs sm:text-sm text-black/40">{elevationImages.length} projects</span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-4 md:gap-5">
             {elevationImages.map((image, index) => (
               <div
                 key={`elevation-${index}`}
-                className="group cursor-pointer animate-fade-in"
-                style={{ animationDelay: `${index * 0.05}s` }}
+                className="group cursor-pointer"
               >
-                <div className="relative overflow-hidden rounded-2xl bg-neutral-100">
+                <div className="relative overflow-hidden rounded-lg sm:rounded-xl md:rounded-2xl bg-neutral-100">
                   <div className="aspect-[4/3]">
                     <img
                       src={image}
@@ -73,9 +72,9 @@ const Projects = () => {
                       loading="lazy"
                     />
                   </div>
-                  {/* Hover Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  <div className="absolute bottom-0 left-0 right-0 p-5 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+                  {/* Hover Overlay - Desktop only */}
+                  <div className="hidden sm:block absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                  <div className="hidden sm:block absolute bottom-0 left-0 right-0 p-4 md:p-5 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
                     <span className="text-white text-sm font-medium">
                       Project {index + 1}
                     </span>
@@ -87,32 +86,31 @@ const Projects = () => {
         </section>
 
         {/* Divider */}
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 mb-24">
-          <div className="flex items-center gap-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 sm:mb-24">
+          <div className="flex items-center gap-4 sm:gap-6">
             <div className="flex-1 h-px bg-gradient-to-r from-transparent via-black/10 to-transparent" />
           </div>
         </div>
 
         {/* Interiors Section */}
-        <section className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="flex items-center justify-between mb-10">
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between mb-6 sm:mb-10">
             <div>
-              <h2 className="text-2xl md:text-3xl font-light text-black tracking-tight">
-                Our Personal <span className="font-medium">Favorites</span>
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-light text-black tracking-tight">
+                Our <span className="font-medium">Favorites</span>
               </h2>
-              <p className="text-sm text-black/50 mt-1">Interior Designs</p>
+              <p className="text-xs sm:text-sm text-black/50 mt-0.5 sm:mt-1">Interior Designs</p>
             </div>
-            <span className="text-sm text-black/40">{interiorImages.length} projects</span>
+            <span className="text-xs sm:text-sm text-black/40">{interiorImages.length} projects</span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-4 md:gap-5">
             {interiorImages.map((image, index) => (
               <div
                 key={`interior-${index}`}
-                className="group cursor-pointer animate-fade-in"
-                style={{ animationDelay: `${(index + elevationImages.length) * 0.05}s` }}
+                className="group cursor-pointer"
               >
-                <div className="relative overflow-hidden rounded-2xl bg-neutral-100">
+                <div className="relative overflow-hidden rounded-lg sm:rounded-xl md:rounded-2xl bg-neutral-100">
                   <div className="aspect-[4/3]">
                     <img
                       src={image}
@@ -121,9 +119,9 @@ const Projects = () => {
                       loading="lazy"
                     />
                   </div>
-                  {/* Hover Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  <div className="absolute bottom-0 left-0 right-0 p-5 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+                  {/* Hover Overlay - Desktop only */}
+                  <div className="hidden sm:block absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                  <div className="hidden sm:block absolute bottom-0 left-0 right-0 p-4 md:p-5 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
                     <span className="text-white text-sm font-medium">
                       Interior {index + 1}
                     </span>
