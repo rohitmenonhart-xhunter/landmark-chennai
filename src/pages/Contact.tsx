@@ -6,11 +6,12 @@ const Contact = () => {
   return (
     <div className="min-h-screen bg-white">
       <Navigation />
-      <ContactSection />
+      <main className="pt-20">
+        <ContactSection />
+      </main>
       <Footer />
     </div>
   );
 };
 
 export default Contact;
-

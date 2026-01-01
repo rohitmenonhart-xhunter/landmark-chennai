@@ -1,82 +1,81 @@
-import { Button } from "@/components/ui/button";
+import { Box, Video, ArrowUpRight } from "lucide-react";
+
+const services = [
+  {
+    icon: Box,
+    title: "3D Rendering",
+    description: "Photorealistic architectural visualizations that bring your vision to life before construction begins.",
+    tag: "Visualization",
+  },
+  {
+    icon: Video,
+    title: "3D Walkthrough",
+    description: "Immersive virtual tours allowing you to experience every corner of your future space.",
+    tag: "Experience",
+  },
+];
 
 const RecordsSection = () => {
   return (
-    <section id="records" className="py-32 bg-white">
+    <section id="services" className="section-padding bg-white">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center mb-20 animate-slide-up">
-          <div className="inline-block px-4 py-2 mb-6 text-xs font-medium tracking-widest uppercase text-black/60 border border-black/20 rounded-full">
-            Services
-          </div>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-extralight text-black mb-6 tracking-tight">
-            Exclusive <span className="font-medium">Services</span>
+        <div className="text-center mb-20">
+          <span className="pill animate-fade-in">Services</span>
+          <h2 className="mt-6 text-4xl md:text-5xl lg:text-6xl font-light text-black tracking-tight animate-slide-up">
+            Exclusive <span className="font-semibold">Services</span>
           </h2>
+          <p className="mt-6 text-lg text-black/60 max-w-2xl mx-auto font-light leading-relaxed animate-fade-in" style={{ animationDelay: '0.2s' }}>
+            Beyond construction, we offer premium visualization services to help
+            you experience your project before it's built.
+          </p>
         </div>
 
-        {/* Records Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* 3D Rendering */}
-          <div className="group animate-scale-in">
-            <div className="bg-white border-2 border-black/10 hover:border-black overflow-hidden transition-all duration-500 hover:shadow-2xl">
-              {/* Visual */}
-              <div className="aspect-[16/10] bg-black flex items-center justify-center">
-                <div className="text-center">
-                  <div className="w-24 h-24 bg-white/10 rounded-full mb-6 mx-auto flex items-center justify-center border border-white/20 backdrop-blur-sm">
-                    <svg className="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-                    </svg>
-                  </div>
-                  <p className="text-sm text-white/80 font-medium tracking-wide">3D Rendering</p>
+        {/* Services Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+          {services.map((service, index) => (
+            <div
+              key={service.title}
+              className="group card-modern p-8 md:p-10 animate-scale-in cursor-pointer"
+              style={{ animationDelay: `${index * 0.1}s` }}
+            >
+              {/* Header */}
+              <div className="flex items-start justify-between mb-8">
+                <div className="w-14 h-14 rounded-2xl bg-black flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                  <service.icon size={24} className="text-white" />
                 </div>
+                <span className="text-xs font-medium tracking-wider uppercase text-black/40 px-3 py-1 bg-black/5 rounded-full">
+                  {service.tag}
+                </span>
               </div>
-              
-              {/* Content */}
-              <div className="p-10">
-                <h3 className="text-3xl font-light text-black mb-4 tracking-tight">3D Rendering</h3>
-                <p className="text-black/70 mb-8 leading-relaxed text-base">
-                  Our architectural podcast exploring the intersection of design, 
-                  sustainability, and innovation. Join us for conversations with leading 
-                  architects, urban planners, and design thinkers.
-                </p>
-                <div className="flex items-center space-x-4">
-                  <span className="text-sm text-black/60">Latest Episode:</span>
-                  <span className="text-sm font-medium text-black">"Future Cities: Designing for Climate Resilience"</span>
-                </div>
-              </div>
-            </div>
-          </div>
 
-          {/* 3D Walkthrough */}
-          <div className="group animate-scale-in" style={{ animationDelay: '0.2s' }}>
-            <div className="bg-white border-2 border-black/10 hover:border-black overflow-hidden transition-all duration-500 hover:shadow-2xl">
-              {/* Visual */}
-              <div className="aspect-[16/10] bg-black flex items-center justify-center">
-                <div className="text-center">
-                  <div className="w-24 h-24 bg-white/10 rounded-full mb-6 mx-auto flex items-center justify-center border border-white/20 backdrop-blur-sm">
-                    <svg className="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                    </svg>
-                  </div>
-                  <p className="text-sm text-white/80 font-medium tracking-wide">3D Walkthrough</p>
-                </div>
-              </div>
-              
               {/* Content */}
-              <div className="p-10">
-                <h3 className="text-3xl font-light text-black mb-4 tracking-tight">3D Walkthrough</h3>
-                <p className="text-black/70 mb-8 leading-relaxed text-base">
-                  A collection of essays and reflections on contemporary architecture, 
-                  exploring the philosophical and practical aspects of spatial design 
-                  in the 21st century.
-                </p>
-                <div className="flex items-center space-x-4">
-                  <span className="text-sm text-black/60">Published:</span>
-                  <span className="text-sm font-medium text-black">2024 • Editora Arquitetura</span>
-                </div>
+              <h3 className="text-2xl md:text-3xl font-medium text-black mb-4 tracking-tight">
+                {service.title}
+              </h3>
+              <p className="text-black/60 leading-relaxed mb-8">
+                {service.description}
+              </p>
+
+              {/* Link */}
+              <div className="flex items-center gap-2 text-black/60 group-hover:text-black transition-colors">
+                <span className="text-sm font-medium">Learn more</span>
+                <ArrowUpRight size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </div>
             </div>
-          </div>
+          ))}
+        </div>
+
+        {/* Bottom CTA */}
+        <div className="mt-20 text-center animate-fade-in" style={{ animationDelay: '0.4s' }}>
+          <p className="text-black/50 text-sm mb-4">Need something custom?</p>
+          <a
+            href="tel:7550000805"
+            className="inline-flex items-center gap-2 text-black font-medium hover:gap-3 transition-all"
+          >
+            <span>Let's discuss your project</span>
+            <ArrowUpRight size={18} />
+          </a>
         </div>
       </div>
     </section>

@@ -1,3 +1,6 @@
+import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
 // Elevation images from public/elevations folder
 const elevationImages = [
   "/elevations/elevations (1).jpg",
@@ -32,40 +35,59 @@ const ProjectsGrid = () => {
   const duplicatedInteriors = [...interiorImages, ...interiorImages];
 
   return (
-    <section id="projects" className="py-32 bg-white overflow-hidden">
+    <section id="projects" className="section-padding bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center mb-20 animate-slide-up">
-          <div className="inline-block px-4 py-2 mb-6 text-xs font-medium tracking-widest uppercase text-black/60 border border-black/20 rounded-full">
-            Portfolio
-          </div>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-extralight text-black mb-6 tracking-tight">
-            Featured <span className="font-medium">Projects</span>
+        <div className="text-center mb-20">
+          <span className="pill animate-fade-in">Portfolio</span>
+          <h2 className="mt-6 text-4xl md:text-5xl lg:text-6xl font-light text-black tracking-tight animate-slide-up">
+            Featured <span className="font-semibold">Projects</span>
           </h2>
-          <p className="text-lg text-black/70 max-w-2xl mx-auto leading-relaxed">
-            A selection of our most recent architectural works spanning residential, 
-            cultural, and sustainable design initiatives.
+          <p className="mt-6 text-lg text-black/60 max-w-2xl mx-auto font-light leading-relaxed animate-fade-in" style={{ animationDelay: '0.2s' }}>
+            A curated selection of our architectural works spanning residential,
+            commercial, and sustainable design initiatives.
           </p>
         </div>
 
         {/* Section 1: Previous Project Images */}
         <div className="mb-24">
-          <h3 className="text-2xl md:text-3xl font-light text-black mb-12 tracking-tight text-center">
-            Previous Projects
-          </h3>
-          <div className="relative overflow-hidden">
-            <div className="flex animate-scroll-left">
+          <div className="flex items-center justify-between mb-10">
+            <h3 className="text-2xl md:text-3xl font-light text-black tracking-tight">
+              Exterior <span className="font-medium">Elevations</span>
+            </h3>
+            <Button
+              asChild
+              variant="ghost"
+              className="group text-black/60 hover:text-black hover:bg-transparent px-0"
+            >
+              <a href="/projects" className="flex items-center gap-2">
+                <span className="text-sm font-medium">View All</span>
+                <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+              </a>
+            </Button>
+          </div>
+
+          <div className="relative overflow-hidden mask-fade-x">
+            <div className="flex animate-scroll-left hover:pause">
               {duplicatedElevations.map((image, index) => (
                 <div
                   key={`elevation-${index}`}
-                  className="flex-shrink-0 w-[400px] md:w-[500px] lg:w-[600px] mr-6"
+                  className="flex-shrink-0 w-[350px] md:w-[450px] lg:w-[550px] mr-5"
                 >
-                  <div className="relative aspect-[4/3] overflow-hidden bg-black/5 border border-black/10 group cursor-pointer hover:border-black transition-all duration-300">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-black/5 group cursor-pointer">
                     <img
                       src={image}
-                      alt={`Elevation ${index + 1}`}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      alt={`Elevation ${(index % elevationImages.length) + 1}`}
+                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                      loading="lazy"
                     />
+                    {/* Hover Overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                    <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+                      <span className="text-white text-sm font-medium">
+                        View Project
+                      </span>
+                    </div>
                   </div>
                 </div>
               ))}
@@ -73,25 +95,52 @@ const ProjectsGrid = () => {
           </div>
         </div>
 
+        {/* Divider */}
+        <div className="flex items-center gap-6 my-20">
+          <div className="flex-1 h-px bg-gradient-to-r from-transparent via-black/10 to-transparent" />
+          <span className="text-xs font-medium tracking-widest uppercase text-black/30">Interiors</span>
+          <div className="flex-1 h-px bg-gradient-to-r from-transparent via-black/10 to-transparent" />
+        </div>
+
         {/* Section 2: Our Personal Favorites - Interiors */}
         <div>
-          <h3 className="text-2xl md:text-3xl font-light text-black mb-12 tracking-tight text-center">
-            Our Personal Favorites
-          </h3>
-          <p className="text-center text-black/60 mb-8 text-sm uppercase tracking-widest">Interiors</p>
-          <div className="relative overflow-hidden">
-            <div className="flex animate-scroll-right">
+          <div className="flex items-center justify-between mb-10">
+            <h3 className="text-2xl md:text-3xl font-light text-black tracking-tight">
+              Our Personal <span className="font-medium">Favorites</span>
+            </h3>
+            <Button
+              asChild
+              variant="ghost"
+              className="group text-black/60 hover:text-black hover:bg-transparent px-0"
+            >
+              <a href="/projects" className="flex items-center gap-2">
+                <span className="text-sm font-medium">Explore</span>
+                <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+              </a>
+            </Button>
+          </div>
+
+          <div className="relative overflow-hidden mask-fade-x">
+            <div className="flex animate-scroll-right hover:pause">
               {duplicatedInteriors.map((image, index) => (
                 <div
                   key={`interior-${index}`}
-                  className="flex-shrink-0 w-[400px] md:w-[500px] lg:w-[600px] mr-6"
+                  className="flex-shrink-0 w-[350px] md:w-[450px] lg:w-[550px] mr-5"
                 >
-                  <div className="relative aspect-[4/3] overflow-hidden bg-black/5 border border-black/10 group cursor-pointer hover:border-black transition-all duration-300">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-black/5 group cursor-pointer">
                     <img
                       src={image}
-                      alt={`Interior ${index + 1}`}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      alt={`Interior ${(index % interiorImages.length) + 1}`}
+                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                      loading="lazy"
                     />
+                    {/* Hover Overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                    <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+                      <span className="text-white text-sm font-medium">
+                        View Project
+                      </span>
+                    </div>
                   </div>
                 </div>
               ))}
